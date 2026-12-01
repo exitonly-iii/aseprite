@@ -48,6 +48,18 @@ jobs:
           mkdir -p package
           cp build/bin/aseprite.exe package/
           if [ -d build/bin/data ]; then cp -r build/bin/data package/; fi
+          for f in icudtl.dat zlib.dll; do
+            if [ -f "build/bin/$f" ]; then cp "build/bin/$f" package/; fi
+          done
+          for dll in libcrypto-3-x64.dll libssl-3-x64.dll; do
+            if [ -f "/c/Program Files/OpenSSL/bin/$dll" ]; then
+              cp "/c/Program Files/OpenSSL/bin/$dll" package/
+            else
+              src=$(command -v "$dll" || true)
+              if [ -n "$src" ]; then cp "$src" package/; fi
+            fi
+          done
+          test -f package/libcrypto-3-x64.dll
           ls -la package
 
       - name: Smoke test
