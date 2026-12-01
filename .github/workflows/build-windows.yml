@@ -46,5 +46,16 @@ jobs:
         shell: bash
         run: |
           mkdir -p package
-          cp -r build/bin/* package/
+          cp build/bin/aseprite.exe package/
+          if [ -d build/bin/data ]; then cp -r build/bin/data package/; fi
           ls -la package
+
+      - name: Smoke test
+        shell: bash
+        run: ./package/aseprite.exe --version
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aseprite-windows-x64
+          path: package
+          retention-days: 3
